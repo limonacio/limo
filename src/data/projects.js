@@ -61,9 +61,9 @@ export const proyectos = [
     tipo:     "trabajo",
     titulo:   "Transfers Inty Caren",
     subtitulo: {
-      en: "web · transfers · patagonia",
-      es: "web · traslados · patagonia",
-      pt: "web · traslados · patagonia",
+      en: "Astro · TypeScript",
+      es: "Astro · TypeScript",
+      pt: "Astro · TypeScript",
     },
     descripcion: {
       en: "Site for a private transfer service out of El Calafate. Static, trilingual, with destinations, vehicles, map and FAQ; bookings go through WhatsApp.",
@@ -82,9 +82,9 @@ export const proyectos = [
     tipo:     "trabajo",
     titulo:   "Siria",
     subtitulo: {
-      en: "web · beauty salon · booking",
-      es: "web · peluqueria · turnos",
-      pt: "web · salao de beleza · agendamentos",
+      en: "HTML · CSS · JavaScript",
+      es: "HTML · CSS · JavaScript",
+      pt: "HTML · CSS · JavaScript",
     },
     descripcion: {
       en: "Site for a unisex beauty salon in El Calafate. Services, a gallery of real work, online booking and local SEO so it shows up in searches from the area.",
@@ -103,9 +103,9 @@ export const proyectos = [
     tipo:     "lab",
     titulo:   "Limonario",
     subtitulo: {
-      en: "web app · booking · payments",
-      es: "web app · turnos · pagos",
-      pt: "web app · agendamentos · pagamentos",
+      en: "Next.js · TypeScript · Supabase",
+      es: "Next.js · TypeScript · Supabase",
+      pt: "Next.js · TypeScript · Supabase",
     },
     descripcion: {
       en: "Booking platform with up-front deposits. The professional sets the session price and the deposit from their own panel; the client never sends a price — it is calculated on the server and frozen into each booking. Payments through Mercado Pago, confirmed by webhook.",
@@ -124,9 +124,9 @@ export const proyectos = [
     tipo:     "trabajo",
     titulo:   "Martín Brooks",
     subtitulo: {
-      en: "web · psychology · wellness",
-      es: "web · psicología · bienestar",
-      pt: "web · psicologia · bem-estar",
+      en: "HTML · CSS · JavaScript",
+      es: "HTML · CSS · JavaScript",
+      pt: "HTML · CSS · JavaScript",
     },
     descripcion: {
       en: "Personal site for a psychologist. Individual therapy sessions, appointment booking, and a clean bilingual design that reflects the professional's approach.",
@@ -145,9 +145,9 @@ export const proyectos = [
     tipo:     "trabajo",
     titulo:   "Ecomassages",
     subtitulo: {
-      en: "web · wellness · booking",
-      es: "web · bienestar · reservas",
-      pt: "web · bem-estar · reservas",
+      en: "Next.js · TypeScript · Tailwind",
+      es: "Next.js · TypeScript · Tailwind",
+      pt: "Next.js · TypeScript · Tailwind",
     },
     descripcion: {
       en: "Website for a massage therapy center. Services, WhatsApp booking, embedded map, and Google reviews.",
@@ -167,9 +167,9 @@ export const proyectos = [
     tipo:     "lab",
     titulo:   "Limodoro",
     subtitulo: {
-      en: "app · productivity · windows",
-      es: "app · productividad · windows",
-      pt: "app · produtividade · windows",
+      en: "Python · CustomTkinter",
+      es: "Python · CustomTkinter",
+      pt: "Python · CustomTkinter",
     },
     descripcion: {
       en: "Windows desktop app based on the Pomodoro technique. Supports FREE and POMO modes, daily goal tracking, and a full session history — built to stay out of your way.",
@@ -188,9 +188,9 @@ export const proyectos = [
     tipo:     "trabajo",
     titulo:   "Zeta Sports",
     subtitulo: {
-      en: "web · design · sports",
-      es: "web · diseño · deportes",
-      pt: "web · design · esportes",
+      en: "React · Vite · Tailwind",
+      es: "React · Vite · Tailwind",
+      pt: "React · Vite · Tailwind",
     },
     descripcion: {
       en: "Sports web platform built for FIFA World Cup 2026. Real-time fixtures, standings, and knockout bracket — designed to be fast, clean, and mobile-first.",
