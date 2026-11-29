@@ -12,3 +12,7 @@ public/assets/img/hero/pajuera/
 public/assets/img/hero/*.png
 CONTEXTO-AGENTES.md
 _rediseno/
+
+# Basura del agente, no es parte del proyecto
+_pack.tgz
+Claude outputs/
