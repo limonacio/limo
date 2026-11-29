@@ -218,6 +218,8 @@ export default function Hero() {
   // Animacion de entrada (29/11/2026): 1) brilla la firma, 2) sube y se achica.
   const [fase,       setFase]       = useState(0)      // 0 quieto · 1 brillando · 2 arriba
   const tituloRef = useRef(null)
+  const ctaRef    = useRef(null)
+  const [trCta,      setTrCta]      = useState(null)
   const [trFirma,    setTrFirma]    = useState(null)   // transform medido, no fijo
 
   // Reloj del hero: se refresca cada 30 s (suficiente para mostrar hora y minutos).
@@ -469,16 +471,41 @@ export default function Hero() {
       '(min-width: 1025px), (min-width: 641px) and (orientation: landscape)')
     if (!desktop.matches) return
 
+    /* Mide sin el transform puesto, para no medir el resultado anterior.
+       El boton viaja A LA PAR: misma escala, y aterriza justo debajo de
+       la firma ya achicada, alineado al mismo margen izquierdo. */
     const medir = () => {
       const el = tituloRef.current
       if (!el) return
-      const prev = el.style.transform
-      el.style.transform = 'none'          // medir sin el transform puesto
-      const r = el.getBoundingClientRect()
-      el.style.transform = prev
+      const sinTransform = (nodo) => {
+        const prev = nodo.style.transform
+        nodo.style.transform = 'none'
+        const caja = nodo.getBoundingClientRect()
+        nodo.style.transform = prev
+        return caja
+      }
+      const r = sinTransform(el)
       setTrFirma(
         `translate(${DESTINO.x - r.left}px, ${DESTINO.y - r.top}px) ` +
         `scale(${ESCALA_FIRMA})`)
+
+      /* El boton NO se reubica: viaja como parte del MISMO GRUPO que la
+         firma, asi conserva su posicion relativa (tiene que quedar del
+         mismo lado de la pata larga, no cruzarsela).
+         Transformacion afin unica para todo el grupo:  p' = s*p + T
+         con T elegido para que la firma aterrice en DESTINO.
+         Como cada elemento transforma desde SU propia esquina, a cada
+         uno hay que descontarle  L*(1-s)  para que el resultado sea el
+         mismo mapa para todos. */
+      const T = { x: DESTINO.x - ESCALA_FIRMA * r.left,
+                  y: DESTINO.y - ESCALA_FIRMA * r.top }
+      const cta = ctaRef.current
+      if (cta) {
+        const c = sinTransform(cta)
+        setTrCta(
+          `translate(${T.x - c.left * (1 - ESCALA_FIRMA)}px, ` +
+          `${T.y - c.top * (1 - ESCALA_FIRMA)}px) scale(${ESCALA_FIRMA})`)
+      }
     }
 
     const t1 = setTimeout(() => setFase(1), 900)    // brilla
@@ -713,7 +740,8 @@ export default function Hero() {
         </h1>
         {/* Subtitulo y boton: en desktop comparten ancho para poder alinearlos */}
         <div className={styles.bloqueIzq}>
-          <p className={styles.subtitle}>
+          <p className={`${styles.subtitle} ${styles.subtituloEntra}
+            ${fase === 2 ? styles.subtituloVa : ''}`}>
             <span className={styles.tagline}>{t('hero.tagline')}<br/></span>
             {t('hero.subtitle')}
           </p>
@@ -726,7 +754,11 @@ export default function Hero() {
             <span className={`${styles.dot} ${styles.dot2}`} />
             <span className={`${styles.dot} ${styles.dot3}`} />
           </div>
-          <div className={styles.cta}>
+          <div
+            ref={ctaRef}
+            className={`${styles.cta} ${styles.ctaEntra}`}
+            style={fase === 2 && trCta ? { transform: trCta } : undefined}
+          >
             <a href="#trabajos" className={`${styles.btn} ${styles.btnPrimary}`}>
               {t('hero.cta_work')}
               {/* Luces de kiosco: solo se ven en la franja noche (.heroLuces).

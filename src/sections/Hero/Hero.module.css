@@ -1506,6 +1506,21 @@
   }
   .derechaChica { transform: scale(0.78); }
 
+  /* El SEE MY WORK viaja a la par de la firma: misma escala y mismo
+     margen izquierdo, justo debajo. El destino lo mide el Hero. */
+  .ctaEntra {
+    transition: transform 1s cubic-bezier(0.62, 0, 0.2, 1);
+    transform-origin: 0 0;
+    will-change: transform;
+  }
+
+  /* 'design / development / movement' se va con la animacion.
+     Es lo mismo que ya dice la inscripcion de la moneda: designare,
+     aedificare, movere. Se deja ver los primeros segundos, porque en
+     latin no lo lee nadie, y despues el hero queda limpio. */
+  .subtituloEntra { transition: opacity 0.7s ease; }
+  .subtituloVa    { opacity: 0; pointer-events: none; }
+
   /* ⚠️ EL BRILLO NO TOCA stroke. Se probo y las letras DESAPARECEN: las
      dos capas (hueca y solida) tienen color y opacidad propios y el
      keyframe se los pisa. Solo filter. */
