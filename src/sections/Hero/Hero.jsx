@@ -215,6 +215,10 @@ export default function Hero() {
   const [logoDesp,   setLogoDesp]   = useState(false)  // logo mobile a medio encender mientras se scrollea
   const [manual,     setManual]     = useState(false)  // true si el visitante eligio la franja con el ◎
   const [pulso,      setPulso]      = useState(0)      // contador: cada clic en el ◎ redispara su animacion
+  // Animacion de entrada (29/11/2026): 1) brilla la firma, 2) sube y se achica.
+  const [fase,       setFase]       = useState(0)      // 0 quieto · 1 brillando · 2 arriba
+  const tituloRef = useRef(null)
+  const [trFirma,    setTrFirma]    = useState(null)   // transform medido, no fijo
 
   // Reloj del hero: se refresca cada 30 s (suficiente para mostrar hora y minutos).
   // Aprovechamos el mismo intervalo para re-evaluar la FRANJA: la inicial se
@@ -450,6 +454,44 @@ export default function Hero() {
     return dia === 0 || dia === 6 ? 'weekend' : 'weekday'
   }, [manual, slot.name, ahora])
 
+  /* ── Entrada del hero ────────────────────────────────────────────
+     El destino se MIDE, no se escribe: la firma vive en un flex
+     centrado, asi que donde cae depende del alto de la ventana. Por eso
+     el transform sale de getBoundingClientRect() y se recalcula al
+     redimensionar; en el CSS solo esta COMO se mueve.
+     Solo desktop: mismo breakpoint que el resto del Hero. En mobile la
+     firma es otra cosa y .colDerecha ni se muestra. */
+  const ESCALA_FIRMA = 0.58
+  const DESTINO = { x: 54, y: 92 }
+
+  useEffect(() => {
+    const desktop = window.matchMedia(
+      '(min-width: 1025px), (min-width: 641px) and (orientation: landscape)')
+    if (!desktop.matches) return
+
+    const medir = () => {
+      const el = tituloRef.current
+      if (!el) return
+      const prev = el.style.transform
+      el.style.transform = 'none'          // medir sin el transform puesto
+      const r = el.getBoundingClientRect()
+      el.style.transform = prev
+      setTrFirma(
+        `translate(${DESTINO.x - r.left}px, ${DESTINO.y - r.top}px) ` +
+        `scale(${ESCALA_FIRMA})`)
+    }
+
+    const t1 = setTimeout(() => setFase(1), 900)    // brilla
+    const t2 = setTimeout(() => { medir(); setFase(2) }, 2500)  // sube
+
+    const alRedimensionar = () => { if (desktop.matches) medir() }
+    window.addEventListener('resize', alRedimensionar)
+    return () => {
+      clearTimeout(t1); clearTimeout(t2)
+      window.removeEventListener('resize', alRedimensionar)
+    }
+  }, [])
+
   useEffect(() => {
     document.documentElement.dataset.franja = franjaMoneda
   }, [franjaMoneda])
@@ -600,7 +642,13 @@ export default function Hero() {
           {logoOnda > 0 && <span key={logoOnda} className={styles.logoRipple} />}
           <span className={styles.logoRotulo}>{t('hero.cta_work')} ↓</span>
         </a>
-        <h1 className={styles.title} aria-label="limonacio">
+        <h1
+          ref={tituloRef}
+          className={`${styles.title} ${styles.tituloEntra}
+            ${fase >= 1 ? styles.firmaBrilla : ''}`}
+          style={fase === 2 && trFirma ? { transform: trFirma } : undefined}
+          aria-label="limonacio"
+        >
           <span className={styles.titleTexto} aria-hidden="true">limonacio</span>
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -36 494.2 231" className={styles.firma} aria-hidden="true">
             <defs>
@@ -713,7 +761,8 @@ export default function Hero() {
           hora con el rotulo debajo. Los dos comparten el eje horizontal del
           centro de la moneda: un circulo se alinea por su centro, no por su
           borde de abajo. */}
-      <div className={styles.colDerecha}>
+      <div className={`${styles.colDerecha} ${styles.derechaEntra}
+        ${fase === 2 ? styles.derechaChica : ''}`}>
         {/* Limon: boton a LAB. Quieto; estalla y larga la onda al clic */}
         <a
           href="#lab"
