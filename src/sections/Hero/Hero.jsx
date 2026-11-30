@@ -464,6 +464,13 @@ export default function Hero() {
      Solo desktop: mismo breakpoint que el resto del Hero. En mobile la
      firma es otra cosa y .colDerecha ni se muestra. */
   const ESCALA_FIRMA = 0.58
+  /* El boton se achica MENOS que la firma: a 0.58 quedaba de 137x32 y
+     sobre una foto movida (el glaciar) se perdia. A 0.75 son 177x42 y
+     vuelve a pesar como boton sin taparle el protagonismo a la firma.
+     ⚠️ Solo cambia el TAMANIO: la posicion se sigue calculando con
+     ESCALA_FIRMA, asi el boton conserva su esquina y su relacion con
+     la firma (no cruza la pata larga). */
+  const ESCALA_BOTON = 0.75
   const DESTINO = { x: 54, y: 92 }
 
   useEffect(() => {
@@ -519,7 +526,7 @@ export default function Hero() {
         const c = sinTransform(cta)
         setTrCta(
           `translate(${T.x - c.left * (1 - ESCALA_FIRMA)}px, ` +
-          `${T.y - c.top * (1 - ESCALA_FIRMA)}px) scale(${ESCALA_FIRMA})`)
+          `${T.y - c.top * (1 - ESCALA_FIRMA)}px) scale(${ESCALA_BOTON})`)
       }
     }
 
