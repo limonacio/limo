@@ -568,7 +568,19 @@ export default function Hero() {
     const onFirstDone = isFirst ? () => setLoadedSrc(img) : undefined
     const visible     = !saliendo && !(isFirst && firstPending)
 
-    // Vertical: blur de relleno + foto centrada
+    /* Vertical: TIRA CONTIGUA (29/11/2026).
+       La misma foto tres veces, pegadas, y las de los costados apagandose
+       hacia los bordes con un mask degradado. Antes habia un blur de
+       relleno, y el problema era que el relleno terminaba siendo mas
+       ancho que la foto: se veia mas borron que imagen.
+       ❌ Se probo ESPEJAR las laterales y queda mejor en las fotos de
+       pura textura, pero en las que tienen un sujeto claro lo duplica y
+       distrae (el motor se vuelve una figura simetrica rara, y el rio
+       pierde protagonismo). Limo eligio coherencia: todas sin espejar.
+       💡 El paso siguiente, cuando haya material, es que las tres sean
+       fotos DISTINTAS de la misma franja.
+       ⚠️ El blur sigue en el DOM porque en MOBILE se usa el comportamiento
+       de antes; el CSS esconde uno u otro segun el ancho. */
     if (VERTICAL.has(img)) {
       return (
         <Fragment key={img}>
@@ -576,13 +588,19 @@ export default function Hero() {
             className={styles.imgBlur}
             style={{ backgroundImage: `url(${img})`, opacity: visible ? 1 : 0 }}
           />
-          <img
-            src={img}
-            alt=""
-            onLoad={onFirstDone}
-            onError={onFirstDone}
-            className={`${styles.imgCentered} ${visible ? styles.imgVisible : ''}`}
-          />
+          <div className={`${styles.imgTira} ${visible ? styles.imgVisible : ''}`}>
+            <img src={img} alt="" aria-hidden="true"
+                 className={`${styles.imgTiraFoto} ${styles.imgTiraLado} ${styles.imgTiraIzq}`} />
+            <img
+              src={img}
+              alt=""
+              onLoad={onFirstDone}
+              onError={onFirstDone}
+              className={`${styles.imgTiraFoto} ${styles.imgTiraCentro}`}
+            />
+            <img src={img} alt="" aria-hidden="true"
+                 className={`${styles.imgTiraFoto} ${styles.imgTiraLado} ${styles.imgTiraDer}`} />
+          </div>
         </Fragment>
       )
     }

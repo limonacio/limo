@@ -141,6 +141,79 @@
   opacity: 1;
 }
 
+/* ── TIRA CONTIGUA para las fotos verticales (29/11/2026) ────────────
+   La misma foto tres veces, pegadas. Las de los costados se apagan
+   hacia afuera con un mask degradado, asi el hero se funde con el fondo
+   en vez de cortarse. Reemplaza al blur de relleno, que terminaba
+   siendo mas ancho que la propia foto.
+
+   ⚠️ EN MOBILE NO SE USA: ahi manda .imgBlur + la foto centrada, como
+   siempre. Una vertical en una pantalla vertical ya llena sola. Por eso
+   las dos cosas conviven en el DOM y el CSS esconde una u otra.
+   ─────────────────────────────────────────────────────────────── */
+.imgTira {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s ease;   /* = FUNDIDO en Hero.jsx */
+  transform: translateY(var(--parallax-y, 0px));
+}
+
+/* ⚠️ Esta regla NO sobra. .imgVisible esta declarada MAS ARRIBA en el
+   archivo y tiene la misma especificidad, asi que el opacity:0 de
+   .imgTira le ganaba por orden y la tira quedaba invisible.
+   Combinando las dos clases la especificidad sube y manda esta.
+   (Encontrado probando: en el DOM figuraba .imgVisible y la pantalla
+   igual salia negra.) */
+.imgTira.imgVisible { opacity: 1; }
+
+.imgTiraFoto {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+/* Mobile: sin costados y la foto A SANGRE. Una vertical en una pantalla
+   vertical llena sola, no necesita relleno de ningun tipo.
+   ⚠️ NO poner max-width aca: se probo con 55% (copiado del viejo
+   .imgCentered, que funcionaba porque detras habia un blur) y la foto
+   quedaba chiquita y centrada con negro alrededor. */
+.imgTiraLado { display: none; }
+.imgTiraCentro {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 1025px), (min-width: 641px) and (orientation: landscape) {
+  /* Desktop: manda la tira y el blur se apaga. */
+  .imgBlur { display: none; }
+  .imgTiraLado { display: block; }
+  .imgTiraCentro {
+    width: auto;
+    max-width: none;
+    object-fit: contain;   /* la foto entera, sin recortar */
+  }
+
+  /* El degradado arranca casi a la par de la foto del centro y se apaga
+     hacia el borde. Con una opacidad plana se veia el escalon entre las
+     tres; asi no hay corte. */
+  .imgTiraIzq {
+    -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0.05), rgba(0,0,0,0.62));
+            mask-image: linear-gradient(to right, rgba(0,0,0,0.05), rgba(0,0,0,0.62));
+  }
+  .imgTiraDer {
+    -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,0.05), rgba(0,0,0,0.62));
+            mask-image: linear-gradient(to left, rgba(0,0,0,0.05), rgba(0,0,0,0.62));
+  }
+}
+
 /* Overlay oscuro encima del video/imagen */
 .videoOverlay {
   position: absolute;
