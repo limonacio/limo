@@ -477,11 +477,26 @@ export default function Hero() {
     const medir = () => {
       const el = tituloRef.current
       if (!el) return
+      /* ⚠️ HAY QUE APAGAR LA TRANSICION PARA MEDIR, no alcanza con sacar
+         el transform. Estos nodos tienen `transition: transform 1s`, asi
+         que al poner 'none' el navegador EMPIEZA A ANIMAR hacia su lugar
+         original y getBoundingClientRect() devuelve la posicion a mitad
+         de viaje. El calculo daba casi cero y la firma se quedaba abajo.
+         Sintoma con el que aparecio (29/11/2026): bastaba un resize de
+         UN pixel — cambiar de ventana, la barra de descargas, mover la
+         ventana de monitor — para que la firma volviera al centro.
+         Los `void nodo.offsetWidth` fuerzan el reflow: sin ellos el
+         navegador junta los cambios y la transicion igual se dispara. */
       const sinTransform = (nodo) => {
-        const prev = nodo.style.transform
-        nodo.style.transform = 'none'
+        const prevTransform  = nodo.style.transform
+        const prevTransition = nodo.style.transition
+        nodo.style.transition = 'none'
+        nodo.style.transform  = 'none'
+        void nodo.offsetWidth
         const caja = nodo.getBoundingClientRect()
-        nodo.style.transform = prev
+        nodo.style.transform = prevTransform
+        void nodo.offsetWidth
+        nodo.style.transition = prevTransition
         return caja
       }
       const r = sinTransform(el)
