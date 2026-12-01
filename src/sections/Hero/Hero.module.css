@@ -1333,8 +1333,13 @@
      ⚠️ Por eso NO hay ninguna regla con :has() aca. Si alguien la
      agrega para 'emparejarlo' con el resto, esta deshaciendo esto.
      ──────────────────────────────────────────────────────────── */
+  /* ⚠️ 0.75 y NO 0.42 (01/12/2026). Estaba en 0.42 y Limo directamente
+     NO LO ENCONTRO en el celular. El motivo: en desktop el mouse
+     encima lo revela, pero EN MOBILE NO HAY HOVER, asi que quedaba
+     tenue para siempre y sin forma de descubrirlo.
+     Sigue siendo discreto, pero se encuentra sin buscarlo. */
   .toggleBtn {
-    opacity: 0.42;
+    opacity: 0.75;
     transition: opacity 0.45s ease, color 0.3s ease, transform 0.3s ease;
   }
   /* Lo unico que lo enciende: el dedo encima, o el teclado. */
