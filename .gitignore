@@ -15,4 +15,5 @@ _rediseno/
 
 # Basura del agente, no es parte del proyecto
 _pack.tgz
+BITACORA-AGENTES.md
 Claude outputs/
