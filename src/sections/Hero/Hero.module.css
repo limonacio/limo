@@ -706,10 +706,107 @@
 
   .btnPrimary:hover,
   .btnPrimary:focus-visible {
-    background: #2ECC80;
+    /* ⚠️ ACA YA NO VA UN FONDO PLANO. El relleno lo hace el liquido que
+       sube (.nivel). Si se vuelve a poner un background aca, tapa la
+       onda y el efecto se pierde. */
     color: #0d1510;
     box-shadow: 0 0 30px rgba(46,204,128,0.5);
     text-shadow: none;
+  }
+
+  /* ══ EL VASO QUE SE LLENA (01/12/2026) ═══════════════════════════
+     Al pasar el mouse el boton se llena de menta desde abajo, con la
+     superficie ondulando y tres burbujas que suben.
+
+     🔑 La idea es de Limo y es la que le da sentido: la marca es un
+     limon, asi que un recipiente que se llena de verde lee como
+     limonada subiendo, no como un efecto de catalogo.
+
+     ⚠️ EL RECORTE VA EN .vaso, NO EN .btnPrimary. Las luces de kiosco
+     viven FUERA del boton (inset:-9px); un overflow:hidden en el <a>
+     se las comeria.
+
+     ⚠️ LA CRESTA SON ONDAS SVG QUE SE CORREN DE COSTADO, no elipses
+     que rotan. Se probo con elipses (el truco habitual) y al girar
+     barren un area enorme: el boton aparecia lleno desde el arranque.
+     Una onda que solo se traslada no invade nada.
+     ──────────────────────────────────────────────────────────── */
+  .btnPrimary { border-radius: 999px; }
+
+  .vaso {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    overflow: hidden;      /* el recorte vive aca, ver nota de arriba */
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* El nivel sube y baja. Es lo unico que transiciona. */
+  .nivel {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 100%;
+    /* ⚠️ 100% NO ALCANZA: la cresta vive ARRIBA del nivel (bottom:100%)
+       y mide 15px, asi que con 100% justo asomaba una franja verde en
+       el borde de abajo con el boton en reposo. Los 18px extra la
+       esconden tambien a ella. */
+    transform: translateY(calc(100% + 18px));   /* vacio */
+    transition: transform 1.3s cubic-bezier(0.33, 0.08, 0.24, 1);
+  }
+  .btnPrimary:hover .nivel,
+  .btnPrimary:focus-visible .nivel { transform: translateY(4%); }
+
+  .cuerpo { position: absolute; inset: 0; background: #2ECC80; }
+
+  /* La cresta: se dibuja ARRIBA del nivel (bottom:100%) y mide el doble
+     de ancho, asi al correrse media vuelta el ciclo cierra sin saltos. */
+  .onda {
+    position: absolute;
+    left: 0; bottom: 100%;
+    width: 200%;
+    height: 11px;
+    animation: ondaCorre 3.2s linear infinite;
+  }
+  .onda svg { width: 100%; height: 100%; display: block; }
+  .onda path { fill: #2ECC80; }
+  /* La de atras va mas lenta y al reves: dos frecuencias distintas es lo
+     que hace que el ojo lo lea como agua y no como una curva animada. */
+  .ondaAtras {
+    height: 15px;
+    opacity: 0.45;
+    animation-duration: 2.1s;
+    animation-direction: reverse;
+  }
+  @keyframes ondaCorre { to { transform: translateX(-50%); } }
+
+  .burbuja {
+    position: absolute;
+    bottom: 4px; left: 30%;
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: rgba(235, 255, 245, 0.85);
+    opacity: 0;
+    z-index: 2;
+  }
+  .btnPrimary:hover .burbuja,
+  .btnPrimary:focus-visible .burbuja { animation: burbujaSube 2.3s ease-in infinite; }
+  .burbuja:nth-of-type(2) { left: 64%; animation-delay: 0.8s; }
+  .burbuja:nth-of-type(3) { left: 44%; width: 3px; height: 3px; animation-delay: 1.6s; }
+  @keyframes burbujaSube {
+    0%   { opacity: 0;    transform: translateY(0); }
+    30%  { opacity: 0.85; }
+    100% { opacity: 0;    transform: translateY(-28px); }
+  }
+
+  .btnTexto { position: relative; z-index: 3; }
+
+  /* Quien pidio menos movimiento recibe el relleno sin olas ni burbujas:
+     el boton igual responde, pero sin nada moviendose. */
+  @media (prefers-reduced-motion: reduce) {
+    .nivel { transition: transform 0.2s linear; }
+    .onda, .burbuja { animation: none; }
+    .onda { display: none; }
   }
 
   /* ── Columna derecha: limon + SEE WORK + hora + lugar ─────── */

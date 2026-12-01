@@ -800,7 +800,32 @@ export default function Hero() {
             style={fase === 2 && trCta ? { transform: trCta } : undefined}
           >
             <a href="#trabajos" className={`${styles.btn} ${styles.btnPrimary}`}>
-              {t('hero.cta_work')}
+              {/* El vaso que se llena. Va en su propio contenedor con
+                  overflow:hidden porque las luces de kiosco viven FUERA del
+                  boton (inset:-9px): si el recorte estuviera en el <a>, se
+                  las comeria.
+                  La cresta son dos ondas SVG que se corren de costado, NO
+                  elipses que rotan: se probo con elipses y al girar barren
+                  un area enorme y el boton aparecia lleno desde el arranque. */}
+              <span className={styles.vaso} aria-hidden="true">
+                <span className={styles.nivel}>
+                  <span className={styles.cuerpo} />
+                  <span className={`${styles.onda} ${styles.ondaAtras}`}>
+                    <svg viewBox="0 0 200 12" preserveAspectRatio="none">
+                      <path d="M0,6 Q25,12 50,6 T100,6 T150,6 T200,6 L200,12 L0,12 Z" />
+                    </svg>
+                  </span>
+                  <span className={styles.onda}>
+                    <svg viewBox="0 0 200 12" preserveAspectRatio="none">
+                      <path d="M0,7 Q25,0 50,7 T100,7 T150,7 T200,7 L200,12 L0,12 Z" />
+                    </svg>
+                  </span>
+                </span>
+                <i className={styles.burbuja} />
+                <i className={styles.burbuja} />
+                <i className={styles.burbuja} />
+              </span>
+              <span className={styles.btnTexto}>{t('hero.cta_work')}</span>
               {/* Luces de kiosco: solo se ven en la franja noche (.heroLuces).
                   Es UN trazo por color, con guiones de largo cero y punta
                   redonda: cada "foco" es un punto del dash, no un elemento.
