@@ -821,9 +821,11 @@ export default function Hero() {
                     </svg>
                   </span>
                 </span>
-                <i className={styles.burbuja} />
-                <i className={styles.burbuja} />
-                <i className={styles.burbuja} />
+                {/* Siete, no tres. El tamanio, la posicion, el retraso y
+                    la duracion de cada una salen del CSS por nth-of-type. */}
+                {[1, 2, 3, 4, 5, 6, 7].map(n => (
+                  <i key={n} className={styles.burbuja} />
+                ))}
               </span>
               <span className={styles.btnTexto}>{t('hero.cta_work')}</span>
               {/* Luces de kiosco: solo se ven en la franja noche (.heroLuces).

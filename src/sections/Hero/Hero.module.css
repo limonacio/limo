@@ -780,23 +780,47 @@
   }
   @keyframes ondaCorre { to { transform: translateX(-50%); } }
 
+  /* ── Las burbujas ───────────────────────────────────────────────
+     🔑 LAS DURACIONES NO SON MULTIPLOS ENTRE SI (2,3 · 2,9 · 3,7 · 2,1 ·
+     3,1 · 2,7 · 3,4 s). Ese es TODO el truco: si fueran parecidas, el
+     conjunto se repite cada dos pasadas y el ojo aprende el patron.
+     Con periodos que no encajan, el ciclo completo tarda minutos en
+     volver a coincidir y se lee como azar aunque sea CSS fijo.
+     Antes eran tres, en las mismas posiciones y al mismo ritmo, y Limo
+     lo cazo enseguida: 'salen siempre las mismas 3 a la misma distancia'.
+
+     Tambien cambian de tamanio (2 a 5 px) y DERIVAN de costado: una
+     burbuja real no sube recta. La deriva va en --dx, distinta en cada
+     una y con signo alternado.
+     ──────────────────────────────────────────────────────────── */
   .burbuja {
     position: absolute;
-    bottom: 4px; left: 30%;
-    width: 4px; height: 4px;
+    bottom: 3px;
     border-radius: 50%;
     background: rgba(235, 255, 245, 0.85);
     opacity: 0;
     z-index: 2;
+    --dx: 0px;
   }
   .btnPrimary:hover .burbuja,
-  .btnPrimary:focus-visible .burbuja { animation: burbujaSube 2.3s ease-in infinite; }
-  .burbuja:nth-of-type(2) { left: 64%; animation-delay: 0.8s; }
-  .burbuja:nth-of-type(3) { left: 44%; width: 3px; height: 3px; animation-delay: 1.6s; }
+  .btnPrimary:focus-visible .burbuja {
+    animation: burbujaSube var(--dur, 2.6s) ease-in infinite;
+    animation-delay: var(--esp, 0s);
+  }
+
+  .burbuja:nth-of-type(1) { left: 18%; width: 4px; height: 4px; --dur: 2.3s; --esp: 0s;    --dx:  5px; }
+  .burbuja:nth-of-type(2) { left: 31%; width: 2px; height: 2px; --dur: 2.9s; --esp: 1.1s;  --dx: -4px; }
+  .burbuja:nth-of-type(3) { left: 44%; width: 5px; height: 5px; --dur: 3.7s; --esp: 0.45s; --dx:  7px; }
+  .burbuja:nth-of-type(4) { left: 57%; width: 3px; height: 3px; --dur: 2.1s; --esp: 1.75s; --dx: -6px; }
+  .burbuja:nth-of-type(5) { left: 68%; width: 4px; height: 4px; --dur: 3.1s; --esp: 0.8s;  --dx:  3px; }
+  .burbuja:nth-of-type(6) { left: 79%; width: 2px; height: 2px; --dur: 2.7s; --esp: 2.2s;  --dx: -5px; }
+  .burbuja:nth-of-type(7) { left: 25%; width: 3px; height: 3px; --dur: 3.4s; --esp: 1.5s;  --dx:  6px; }
+
   @keyframes burbujaSube {
-    0%   { opacity: 0;    transform: translateY(0); }
-    30%  { opacity: 0.85; }
-    100% { opacity: 0;    transform: translateY(-28px); }
+    0%   { opacity: 0;    transform: translate(0, 0) scale(0.7); }
+    18%  { opacity: 0.9; }
+    70%  { opacity: 0.55; }
+    100% { opacity: 0;    transform: translate(var(--dx), -30px) scale(1.1); }
   }
 
   .btnTexto { position: relative; z-index: 3; }
