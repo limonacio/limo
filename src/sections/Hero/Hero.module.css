@@ -1753,6 +1753,72 @@
   .firmaBrilla [class*='firmaSolida'] polyline:nth-child(11) { animation-delay: 0.80s; }
 }
 
+/* ══ EL DESTELLO QUE RECORRE LA FIRMA (06/12/2026) ═══════════════════
+   Al pasar el mouse, una luz viaja a lo largo de cada trazo de la firma,
+   de izquierda a derecha. Pasa UNA vez por cada entrada del mouse.
+
+   🔑 Salio de medir el doodle de Google que trajo Limo: se le sacaron
+   los fotogramas y se comparo cuadro contra cuadro. Lo que mas cambia NO
+   es el bokeh del fondo (casi quieto), sino un destello especular que
+   recorre los BORDES CURVOS de las letras. Esto es lo mismo, aplicado a
+   una firma que ya es puro trazo.
+
+   ⚠️ NO VA EN BUCLE. Se probo permanente y cansa; ademas la animacion de
+   entrada pasa una sola vez a proposito (decision de Limo). Esto es un
+   juego del mouse, no un adorno que late.
+
+   ⚠️ LA FIRMA NO ES UN LINK, asi que NO LLEVA cursor:pointer. Si
+   reacciona al mouse y ademas cambia el cursor, promete un clic que no
+   existe. Que el cursor siga siendo flecha es lo que lo deja en
+   'detalle que se descubre'.
+
+   El truco del dasharray: `14 100` dibuja 14 unidades de linea y deja 100
+   de hueco. Al correr el dashoffset, ese pedacito de 14 viaja por el
+   trazo. Como todos los trazos declaran pathLength="100" en el JSX, los
+   numeros valen igual para el palito de la i y para la pata de la n.
+   ─────────────────────────────────────────────────────────────── */
+@media (min-width: 1025px), (min-width: 641px) and (orientation: landscape) {
+  .destello polyline {
+    fill: none;
+    stroke: #eafff4;
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 14 100;
+    opacity: 0;
+    filter: drop-shadow(0 0 4px var(--marca-1))
+            drop-shadow(0 0 13px color-mix(in srgb, var(--marca-1) 70%, transparent));
+  }
+
+  .title:hover .destello polyline {
+    animation: firmaDestello 1.5s linear;
+  }
+
+  .destello polyline:nth-child(1) { animation-delay: 0.0s; }
+  .destello polyline:nth-child(2) { animation-delay: 0.1s; }
+  .destello polyline:nth-child(3) { animation-delay: 0.2s; }
+  .destello polyline:nth-child(4) { animation-delay: 0.3s; }
+  .destello polyline:nth-child(5) { animation-delay: 0.4s; }
+  .destello polyline:nth-child(6) { animation-delay: 0.5s; }
+  .destello polyline:nth-child(7) { animation-delay: 0.6s; }
+  .destello polyline:nth-child(8) { animation-delay: 0.7s; }
+  .destello polyline:nth-child(9) { animation-delay: 0.8s; }
+  .destello polyline:nth-child(10) { animation-delay: 0.9s; }
+  .destello polyline:nth-child(11) { animation-delay: 1.0s; }
+
+  @keyframes firmaDestello {
+    0%   { opacity: 0; stroke-dashoffset: 14; }
+    10%  { opacity: 1; }
+    88%  { opacity: 1; }
+    100% { opacity: 0; stroke-dashoffset: -100; }
+  }
+
+  /* Quien pidio menos movimiento no recibe el destello. */
+  @media (prefers-reduced-motion: reduce) {
+    .title:hover .destello polyline { animation: none; opacity: 0; }
+  }
+}
+
 @keyframes brilloFirma {
   0%, 100% { filter: none; }
   38% {
