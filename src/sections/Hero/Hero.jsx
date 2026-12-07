@@ -763,32 +763,6 @@ export default function Hero() {
               <polyline points="387.6,0 387.6,100" />
               <polyline points="429.9,0 454.2,44 429.9,100 405.6,44 429.9,0 454.2,44" />
             </g>
-            {/* ── El destello que recorre la firma ──────────────────
-                Capa aparte, solo para el hover. Una luz viaja a lo largo
-                de cada trazo, de izquierda a derecha.
-
-                🔑 pathLength="100" NORMALIZA todos los trazos a la misma
-                longitud. Sin eso, con un dasharray fijo la luz vuela en
-                la pata larga de la n (312 unidades) y se arrastra en el
-                palito de la i (100). Ademas permite que el CSS use
-                numeros fijos sin saber cuanto mide cada uno.
-
-                ⚠️ La firma NO es un link. Por eso NO lleva cursor:pointer:
-                si reacciona al mouse Y cambia el cursor, promete un clic
-                que no existe. Asi queda como un detalle que se descubre. */}
-            <g className={styles.destello} aria-hidden="true">
-              <polyline points="0.0,-26 0.0,100" pathLength="100" />
-              <polyline points="30.0,0 30.0,100" pathLength="100" />
-              <polyline points="60.0,0 60.0,100" pathLength="100" />
-              <polyline points="60.0,27 83.0,0 95.1,22 116.7,0 116.7,100" pathLength="100" />
-              <polyline points="159.0,0 183.3,44 159.0,100 134.7,44 159.0,0 183.3,44" pathLength="100" />
-              <polyline points="201.3,0 201.3,100" pathLength="100" />
-              <polyline points="201.3,24 220.2,0 239.1,26 239.1,185" pathLength="100" />
-              <polyline points="307.1,4 280.1,100 257.1,50 277.3,0 316.5,96" pathLength="100" />
-              <polyline points="369.6,4 334.5,50 369.6,96" pathLength="100" />
-              <polyline points="387.6,0 387.6,100" pathLength="100" />
-              <polyline points="429.9,0 454.2,44 429.9,100 405.6,44 429.9,0 454.2,44" pathLength="100" />
-            </g>
             <g className={styles.firmaSolida}>
               <polyline points="0.0,-26 0.0,100" />
               <polyline points="30.0,0 30.0,100" />
