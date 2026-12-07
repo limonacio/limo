@@ -506,9 +506,20 @@ export default function Hero() {
         nodo.style.transition = prevTransition
         return caja
       }
+      /* ⚠️⚠️ TODO SE MIDE RELATIVO AL HERO, NO A LA VENTANA.
+         getBoundingClientRect() da coordenadas del VIEWPORT, asi que si la
+         pagina esta scrolleada el calculo sale corrido y la firma aterriza
+         fuera de la pantalla. Pasa de verdad: entrando a limonacio.com
+         con #trabajos el navegador scrollea solo, y la firma terminaba en
+         top 812 en vez de 92 (06/12/2026, lo reporto Limo).
+         Restando la caja del hero el scroll deja de importar. */
+      const hero = heroRef.current
+      const hr = hero ? hero.getBoundingClientRect() : { left: 0, top: 0 }
       const r = sinTransform(el)
+      const rx = r.left - hr.left
+      const ry = r.top  - hr.top
       setTrFirma(
-        `translate(${DESTINO.x - r.left}px, ${DESTINO.y - r.top}px) ` +
+        `translate(${DESTINO.x - rx}px, ${DESTINO.y - ry}px) ` +
         `scale(${ESCALA_FIRMA})`)
 
       /* El boton NO se reubica: viaja como parte del MISMO GRUPO que la
@@ -519,14 +530,16 @@ export default function Hero() {
          Como cada elemento transforma desde SU propia esquina, a cada
          uno hay que descontarle  L*(1-s)  para que el resultado sea el
          mismo mapa para todos. */
-      const T = { x: DESTINO.x - ESCALA_FIRMA * r.left,
-                  y: DESTINO.y - ESCALA_FIRMA * r.top }
+      const T = { x: DESTINO.x - ESCALA_FIRMA * rx,
+                  y: DESTINO.y - ESCALA_FIRMA * ry }
       const cta = ctaRef.current
       if (cta) {
-        const c = sinTransform(cta)
+        const c  = sinTransform(cta)
+        const cx = c.left - hr.left      // tambien relativo al hero
+        const cy = c.top  - hr.top
         setTrCta(
-          `translate(${T.x - c.left * (1 - ESCALA_FIRMA)}px, ` +
-          `${T.y - c.top * (1 - ESCALA_FIRMA)}px) scale(${ESCALA_BOTON})`)
+          `translate(${T.x - cx * (1 - ESCALA_FIRMA)}px, ` +
+          `${T.y - cy * (1 - ESCALA_FIRMA)}px) scale(${ESCALA_BOTON})`)
       }
     }
 
