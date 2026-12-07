@@ -1731,8 +1731,20 @@
      lo bajo: con las luces del boton abajo, el hero quedaba cargado.
      Un solo lenguaje para los dos momentos.
      ⚠️ La firma NO es un link: no lleva cursor:pointer. */
+  /* ⚠️⚠️ NO USAR LA ABREVIADA `animation` ACA.
+     `animation` incluye `animation-delay`, asi que al escribirla pisa
+     el retraso de cada trazo y los deja todos en 0s: los once
+     destellan a la vez y no se ve ningun recorrido, solo un parpadeo
+     que casi no se nota. Paso exactamente eso el 06/12/2026.
+     Mientras los delays colgaban de .firmaBrilla le ganaban por
+     especificidad; al separarlos para reusarlos en el hover,
+     perdieron. Se declaran las tres propiedades por separado. */
   .firmaBrilla polyline,
-  .title:hover polyline { animation: brilloFirma 0.52s ease-out; }
+  .title:hover polyline {
+    animation-name: brilloFirma;
+    animation-duration: 0.52s;
+    animation-timing-function: ease-out;
+  }
 
   /* Los 11 trazos ya estan en orden visual de izquierda a derecha, asi
      que alcanza con nth-child. Verificado con getBBox().x: 0, 30, 60,
